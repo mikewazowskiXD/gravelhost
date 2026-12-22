@@ -1,10 +1,10 @@
-# Gravel Host for Cursor, Grok Build, Gemini CLI and VS Code
+# Gravel Host for Cursor, Grok Build, Kiro, Gemini CLI and VS Code
 
 Check which game servers are online, diagnose a Minecraft crash or manage backups from your editor. Sign in with your [Gravel Host](https://gravelhost.com/) panel account and choose which servers and permissions to share.
 
 All clients connect directly to the hosted [Gravel Host MCP server](https://gravelhost.com/ai-connector). Panel sign-in requires no local server or API key.
 
-[Cursor and Grok Build](#cursor-and-grok-build) · [Gemini CLI](#gemini-cli) · [VS Code](#vs-code) · [Example requests](#first-request)
+[Cursor and Grok Build](#cursor-and-grok-build) · [Kiro](#kiro) · [Gemini CLI](#gemini-cli) · [VS Code](#vs-code) · [Example requests](#first-request)
 
 ## Cursor and Grok Build
 
@@ -33,6 +33,28 @@ git clone https://github.com/mikewazowskiXD/gravelhost.git "$HOME/.cursor/plugin
 3. If you installed the full plugin, try “Use gravelhost-diagnose to investigate the last crash on my Survival server. Leave the server unchanged.” Substitute the name of a server you approved.
 
 The troubleshooting guide directs the agent to use read-only checks. The panel permissions you grant determine which actions are available to the client, including any changes to a server.
+
+## Kiro
+
+[Add Gravel Host to Kiro IDE](https://kiro.dev/launch/mcp/add/?name=gravelhost&config=%7B%22url%22%3A%22https%3A%2F%2Fmcp.gravelhost.com%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D). Review the endpoint, confirm the installation and sign in through the Gravel Host panel. Select one server and grant only the permissions you need.
+
+For manual setup in Kiro IDE or Kiro CLI, add the `gravelhost` entry under `mcpServers` in `~/.kiro/settings/mcp.json`. Preserve any existing servers. Use either the install link or the manual setup to avoid duplicate connections.
+
+```json
+{
+  "mcpServers": {
+    "gravelhost": {
+      "url": "https://mcp.gravelhost.com/mcp",
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}
+```
+
+Once connected, ask “Which of my Gravel Host servers are online? Leave them unchanged.” Check the result against your panel. For troubleshooting, ask “What caused the last Minecraft startup failure on Survival?” Replace Survival with a server you selected.
+
+This configuration leaves automatic approvals off. To disconnect, remove the server entry and revoke its access in [AI Apps](https://panel.gravelhost.com/ai-connections). See [Kiro’s MCP configuration guide](https://kiro.dev/docs/mcp/configuration/) for browser sign-in and troubleshooting.
 
 ## Gemini CLI
 
