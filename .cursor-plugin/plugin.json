@@ -1,0 +1,22 @@
+{
+  "name": "gravelhost",
+  "displayName": "Gravel Host",
+  "description": "Check game server status, diagnose Minecraft crashes and lag, and manage backups through the Gravel Host panel.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Gravel Host"
+  },
+  "homepage": "https://gravelhost.com/ai-connector",
+  "repository": "https://github.com/mikewazowskiXD/gravelhost",
+  "license": "MIT",
+  "keywords": [
+    "minecraft",
+    "game-server-hosting",
+    "crash-reports",
+    "backups",
+    "mcp"
+  ],
+  "logo": "assets/logo.png",
+  "mcpServers": "mcp.json",
+  "skills": "./cursor-skills/"
+}

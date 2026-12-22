@@ -1,8 +1,38 @@
-# Gravel Host for Gemini CLI and VS Code
+# Gravel Host for Cursor, Grok Build, Gemini CLI and VS Code
 
-Connect to your [Gravel Host](https://gravelhost.com/) game servers from Gemini CLI or GitHub Copilot in VS Code. Check server status, investigate a crash, and manage backups with the access you approve.
+Check which game servers are online, diagnose a Minecraft crash or manage backups from your editor. Sign in with your [Gravel Host](https://gravelhost.com/) panel account and choose which servers and permissions to share.
 
-This repository contains the Gemini CLI extension manifest and VS Code setup instructions. Both clients connect directly to the hosted [Gravel Host MCP server](https://gravelhost.com/ai-connector). No local server or API key is required for panel sign-in.
+All clients connect directly to the hosted [Gravel Host MCP server](https://gravelhost.com/ai-connector). Panel sign-in requires no local server or API key.
+
+[Cursor and Grok Build](#cursor-and-grok-build) · [Gemini CLI](#gemini-cli) · [VS Code](#vs-code) · [Example requests](#first-request)
+
+## Cursor and Grok Build
+
+Choose one of the following methods to avoid duplicate connections.
+
+### Install the full plugin locally
+
+The [plugin](.cursor-plugin/plugin.json) includes the MCP connection and a [troubleshooting guide](cursor-skills/gravelhost-diagnose/SKILL.md) for crashes, startup failures and lag.
+
+1. Clone this repository into the local plugins folder using the command below, or [download the ZIP](https://github.com/mikewazowskiXD/gravelhost/archive/refs/heads/main.zip) and extract it there. Rename the extracted folder to `gravelhost`. On Windows the destination is `%USERPROFILE%\.cursor\plugins\local\gravelhost`.
+2. Check that `~/.cursor/plugins/local/gravelhost/.cursor-plugin/plugin.json` exists. Restart the editor or run **Developer: Reload Window**.
+3. Open **Customize** and check that **Gravel Host**, the `gravelhost` MCP server and the `gravelhost-diagnose` skill appear. Managed workspaces may restrict local plugin imports.
+
+```sh
+git clone https://github.com/mikewazowskiXD/gravelhost.git "$HOME/.cursor/plugins/local/gravelhost"
+```
+
+### Connect just the MCP server
+
+[Add Gravel Host to Cursor](https://cursor.com/install-mcp?name=gravelhost&config=eyJ1cmwiOiJodHRwczovL21jcC5ncmF2ZWxob3N0LmNvbS9tY3AifQ%3D%3D) and review the installation prompt. If the editor does not open, copy the `gravelhost` entry from [mcp.json](mcp.json) into `mcpServers` in your Cursor MCP settings. Keep your other entries.
+
+### Sign in and verify the connection
+
+1. Enable the connection. When prompted, sign in through the Gravel Host panel and select one server. Grant only the access you need.
+2. In a new chat, try the [first request](#first-request) and check the result against your panel.
+3. If you installed the full plugin, try “Use gravelhost-diagnose to investigate the last crash on my Survival server. Leave the server unchanged.” Substitute the name of a server you approved.
+
+The troubleshooting guide directs the agent to use read-only checks. The panel permissions you grant determine which actions are available to the client, including any changes to a server.
 
 ## Gemini CLI
 
@@ -46,8 +76,14 @@ To investigate a crash, use the name of a server you selected.
 
 ## Access and privacy
 
-The extension contains a single Streamable HTTP connection to `https://mcp.gravelhost.com/mcp`. It includes no credentials, executable scripts or automatic approvals. Available tools depend on the server, service and permissions you grant. Information returned by a tool, such as server logs or configuration details, is shared with the AI client you use.
+Each configuration connects to `https://mcp.gravelhost.com/mcp` over Streamable HTTP. These files include no credentials, executable scripts or automatic approvals. Information returned by a tool, such as server logs or configuration details, is shared with the AI client you use. Never paste panel credentials into a chat.
 
-Review activity or revoke access in [AI Apps](https://panel.gravelhost.com/ai-connections). To remove the Gemini extension locally, run `gemini extensions uninstall gravelhost`. In VS Code, remove the server from your MCP configuration. If you previously added the same server manually, keep only one configuration per client.
+If a server is missing, check the connected account, selected servers and permissions. Review activity or revoke access in [AI Apps](https://panel.gravelhost.com/ai-connections).
+
+To uninstall the local plugin, remove the `gravelhost` folder from the local plugins directory and reload the editor. For Gemini CLI, run `gemini extensions uninstall gravelhost`. For a direct MCP connection in Cursor or VS Code, remove the server entry from your MCP configuration.
 
 [Setup and troubleshooting](https://gravelhost.com/ai-connector) · [Support](https://gravelhost.com/contact) · [Privacy](https://gravelhost.com/legal#privacy)
+
+## Plugin license
+
+The [MIT license](LICENSE) applies to the Cursor and Grok Build plugin manifest, MCP configuration, troubleshooting skill and plugin documentation. Gravel Host retains its brand and trademark rights. Use of the hosted service is subject to [Gravel Host’s terms](https://gravelhost.com/legal).
