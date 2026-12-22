@@ -1,0 +1,11 @@
+{
+  "name": "gravelhost",
+  "version": "1.0.0",
+  "description": "Check game server status, diagnose Minecraft crashes and manage backups with Gravel Host in Gemini CLI.",
+  "mcpServers": {
+    "gravelhost": {
+      "type": "http",
+      "url": "https://mcp.gravelhost.com/mcp"
+    }
+  }
+}
